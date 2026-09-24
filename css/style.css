@@ -883,6 +883,18 @@ h3 {
     transition: transform var(--t-slow);
 }
 
+/* Tarjetas con foto real: degradado suave por encima de la imagen */
+.card__media--photo::before {
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(5, 5, 5, 0) 55%, rgba(5, 5, 5, 0.35) 100%);
+    pointer-events: none;
+}
+
+.card__media--photo::after {
+    z-index: 1;
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
 .card:hover .card__illus {
     transform: scale(1.1) rotate(-4deg);
 }

@@ -194,10 +194,12 @@
 
         <!-- =====================================================
              3. PRODUCTOS
-             IMÁGENES: cada tarjeta tiene un bloque .card__media con una
-             ilustración SVG. Para usar una foto real, sustituye el <svg>
-             por, por ejemplo:
-             <img src="assets/pollo-fresco.jpg" alt="Pollo fresco en el mostrador de Pollería Aranda" loading="lazy">
+             IMÁGENES: las fotos están en assets/productos/ (800x500 px, JPG).
+             Para cambiar una, sustituye el archivo o el src del <img>.
+             "Pollo fresco" usa de momento una ilustración SVG: cuando tengas
+             una foto, cambia el <svg> por
+             <img src="assets/productos/pollo.jpg" alt="Pollo fresco en el mostrador de Pollería Aranda" width="800" height="500" loading="lazy">
+             y añade la clase card__media--photo a su .card__media
              ===================================================== -->
         <section class="section section--light" id="productos" aria-labelledby="productos-title">
             <div class="container">
@@ -222,61 +224,61 @@
 
                     <!-- Producto 2 · EDITAR TEXTO / IMAGEN -->
                     <article class="card reveal">
-                        <div class="card__media card__media--2">
-                            <svg viewBox="0 0 64 64" aria-hidden="true" class="card__illus"><path d="M12 30c0-10 10-18 22-18s20 7 20 16-6 18-18 22c-10 3-24-6-24-20z" fill="currentColor" opacity=".18"/><path d="M12 30c0-10 10-18 22-18s20 7 20 16-6 18-18 22c-10 3-24-6-24-20z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="38" cy="30" r="5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 26c3-4 7-6 12-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".6"/></svg>
+                        <div class="card__media card__media--2 card__media--photo">
+                            <img src="assets/productos/carnes.jpg" alt="Hamburguesas y salchichas en la vitrina de Pollería Aranda" width="800" height="500" loading="lazy" decoding="async">
                         </div>
                         <div class="card__body">
                             <span class="card__num">02</span>
                             <h3 class="card__title">Carnes</h3>
-                            <p class="card__text">Una selección de carnes cuidadas para el día a día y las ocasiones especiales.</p>
+                            <p class="card__text">Hamburguesas, salchichas y carnes seleccionadas para el día a día y las ocasiones especiales.</p>
                         </div>
                     </article>
 
                     <!-- Producto 3 · EDITAR TEXTO / IMAGEN -->
                     <article class="card reveal">
-                        <div class="card__media card__media--3">
-                            <svg viewBox="0 0 64 64" aria-hidden="true" class="card__illus"><path d="M8 40a24 24 0 0 1 48 0z" fill="currentColor" opacity=".18"/><path d="M8 40a24 24 0 0 1 48 0z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 40h52v5a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="30" r="2.5" fill="currentColor"/><circle cx="36" cy="24" r="2.5" fill="currentColor"/><circle cx="42" cy="33" r="2.5" fill="currentColor"/></svg>
+                        <div class="card__media card__media--3 card__media--photo">
+                            <img src="assets/productos/charcuteria.jpg" alt="Jamón cocido, salchichón y quesos en el mostrador de charcutería" width="800" height="500" loading="lazy" decoding="async">
                         </div>
                         <div class="card__body">
                             <span class="card__num">03</span>
                             <h3 class="card__title">Charcutería</h3>
-                            <p class="card__text">Fiambres y productos de charcutería cortados al momento en el mostrador.</p>
+                            <p class="card__text">Jamón cocido, fiambres y quesos, cortados al momento en el mostrador.</p>
                         </div>
                     </article>
 
                     <!-- Producto 4 · EDITAR TEXTO / IMAGEN -->
                     <article class="card reveal">
-                        <div class="card__media card__media--4">
-                            <svg viewBox="0 0 64 64" aria-hidden="true" class="card__illus"><path d="M14 18c4-4 10-4 14 0l22 22c4 4 4 10 0 14s-10 4-14 0L14 32c-4-4-4-10 0-14z" fill="currentColor" opacity=".18"/><path d="M14 18c4-4 10-4 14 0l22 22c4 4 4 10 0 14s-10 4-14 0L14 32c-4-4-4-10 0-14z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 12l4 4M52 52l-4-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="26" cy="28" r="1.8" fill="currentColor"/><circle cx="34" cy="36" r="1.8" fill="currentColor"/><circle cx="40" cy="44" r="1.8" fill="currentColor"/></svg>
+                        <div class="card__media card__media--4 card__media--photo">
+                            <img src="assets/productos/embutidos.jpg" alt="Lomo, chorizo y otros embutidos curados en la vitrina" width="800" height="500" loading="lazy" decoding="async">
                         </div>
                         <div class="card__body">
                             <span class="card__num">04</span>
                             <h3 class="card__title">Embutidos</h3>
-                            <p class="card__text">Embutidos seleccionados, perfectos para el almuerzo, la merienda o picar en casa.</p>
+                            <p class="card__text">Lomo, chorizo y embutidos curados, perfectos para el almuerzo, la merienda o picar en casa.</p>
                         </div>
                     </article>
 
                     <!-- Producto 5 · EDITAR TEXTO / IMAGEN -->
                     <article class="card reveal">
-                        <div class="card__media card__media--5">
-                            <svg viewBox="0 0 64 64" aria-hidden="true" class="card__illus"><ellipse cx="32" cy="40" rx="24" ry="8" fill="currentColor" opacity=".18"/><ellipse cx="32" cy="40" rx="24" ry="8" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M18 38c0-8 6-14 14-14s14 6 14 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M26 14c-2 3 2 4 0 7M34 12c-2 3 2 4 0 7M42 14c-2 3 2 4 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>
+                        <div class="card__media card__media--5 card__media--photo">
+                            <img src="assets/productos/preparados.jpg" alt="Ensaladillas caseras y ensaladas preparadas en la vitrina" width="800" height="500" loading="lazy" decoding="async">
                         </div>
                         <div class="card__body">
                             <span class="card__num">05</span>
                             <h3 class="card__title">Productos preparados</h3>
-                            <p class="card__text">Opciones listas para cocinar que te ahorran tiempo sin renunciar a la calidad.</p>
+                            <p class="card__text">Ensaladillas, croquetas, empanados y otras opciones listas que te ahorran tiempo sin renunciar a la calidad.</p>
                         </div>
                     </article>
 
                     <!-- Producto 6 · EDITAR TEXTO / IMAGEN -->
                     <article class="card reveal">
-                        <div class="card__media card__media--6">
-                            <svg viewBox="0 0 64 64" aria-hidden="true" class="card__illus"><path d="M12 24h40l-4 28a4 4 0 0 1-4 3H20a4 4 0 0 1-4-3z" fill="currentColor" opacity=".18"/><path d="M12 24h40l-4 28a4 4 0 0 1-4 3H20a4 4 0 0 1-4-3z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 24c0-7 4-12 10-12s10 5 10 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M24 34v10M32 34v10M40 34v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".6"/></svg>
+                        <div class="card__media card__media--6 card__media--photo">
+                            <img src="assets/productos/alimentacion.jpg" alt="Estantería con legumbres, conservas y miel en la tienda" width="800" height="500" loading="lazy" decoding="async">
                         </div>
                         <div class="card__body">
                             <span class="card__num">06</span>
                             <h3 class="card__title">Productos de alimentación</h3>
-                            <p class="card__text">Productos básicos de alimentación para completar tu compra en un solo sitio.</p>
+                            <p class="card__text">Legumbres, conservas, tomate, miel y básicos de despensa para completar tu compra en un solo sitio.</p>
                         </div>
                     </article>
                 </div>
