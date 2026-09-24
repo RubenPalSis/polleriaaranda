@@ -754,29 +754,6 @@ h3 {
 .hero__badge--2 { top: 48%; right: -8%; animation: float 9s ease-in-out 1s infinite; }
 .hero__badge--3 { bottom: 6%; left: 6%; animation: float 10s ease-in-out 2s infinite; }
 
-.hero__scroll {
-    position: absolute;
-    left: 50%;
-    bottom: 1.5rem;
-    width: 26px;
-    height: 42px;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    border-radius: 14px;
-    transform: translateX(-50%);
-}
-
-.hero__scroll span {
-    position: absolute;
-    top: 8px;
-    left: 50%;
-    width: 4px;
-    height: 8px;
-    background: var(--pink);
-    border-radius: 2px;
-    transform: translateX(-50%);
-    animation: scroll-dot 2s ease-in-out infinite;
-}
-
 /* ==========================================================================
    06. CINTA DE VALORES
    ========================================================================== */
@@ -1300,6 +1277,45 @@ h3 {
     border-radius: 999px;
 }
 
+.schedule__row--closed dd {
+    color: var(--pink-light);
+    font-weight: 600;
+}
+
+/* Estado "Abierto ahora / Cerrado" */
+.schedule__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: -0.75rem 0 1.5rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+}
+
+.schedule__status::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    background: var(--pink);
+    border-radius: 50%;
+}
+
+.schedule__status.is-open {
+    border-color: rgba(31, 174, 85, 0.5);
+    background: rgba(31, 174, 85, 0.12);
+}
+
+.schedule__status.is-open::before {
+    background: #2fd16f;
+    box-shadow: 0 0 0 4px rgba(47, 209, 111, 0.2);
+}
+
 .schedule__note {
     margin-top: 1.5rem;
     font-size: 0.92rem;
@@ -1555,6 +1571,12 @@ h3 {
     color: var(--white);
 }
 
+.footer__col .footer__hours {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
 .footer__links {
     display: flex;
     flex-direction: column;
@@ -1687,12 +1709,6 @@ h3 {
 
 @keyframes spin {
     to { transform: rotate(360deg); }
-}
-
-@keyframes scroll-dot {
-    0% { opacity: 0; transform: translate(-50%, 0); }
-    40% { opacity: 1; }
-    100% { opacity: 0; transform: translate(-50%, 14px); }
 }
 
 @keyframes marquee {
@@ -1846,10 +1862,6 @@ h3 {
 
     .hero__text {
         margin-inline: auto;
-    }
-
-    .hero__scroll {
-        display: none;
     }
 
     .products-head {

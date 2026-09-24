@@ -32,7 +32,7 @@
 
     <!-- ========== DATOS ESTRUCTURADOS (LocalBusiness) ==========
          EDITAR aquí teléfono/dirección si cambian.
-         Cuando tengas los horarios reales puedes añadir "openingHours". -->
+         Si cambian los horarios, actualiza "openingHoursSpecification". -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -46,7 +46,21 @@
             "streetAddress": "Escultor Félix Burriel, 9",
             "addressLocality": "Zaragoza",
             "addressCountry": "ES"
-        }
+        },
+        "openingHoursSpecification": [
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                "opens": "08:30",
+                "closes": "14:00"
+            },
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": "Saturday",
+                "opens": "08:30",
+                "closes": "13:30"
+            }
+        ]
     }
     </script>
 </head>
@@ -170,10 +184,6 @@
                     <span class="hero__badge hero__badge--3">Cercanía</span>
                 </div>
             </div>
-
-            <a href="#productos" class="hero__scroll" aria-label="Bajar a la sección de productos">
-                <span></span>
-            </a>
         </section>
 
         <!-- Cinta de valores -->
@@ -386,23 +396,28 @@
                     <p class="eyebrow"><span class="eyebrow__line"></span>Información</p>
                     <h2 class="section__title section__title--left" id="horarios-title">Horario de atención</h2>
 
-                    <!-- SUSTITUIR HORARIOS REALES -->
-                    <!-- Cambia el texto "Por confirmar" de cada día por el horario real.
-                         Ejemplo de formato: 9:00 – 14:00 · 17:30 – 20:30
-                         Para un día cerrado escribe: Cerrado  -->
+                    <!-- Estado "Abierto ahora / Cerrado": lo calcula js/script.js con los datos de abajo -->
+                    <p class="schedule__status" id="scheduleStatus" aria-live="polite" hidden></p>
+
+                    <!-- HORARIOS · EDITAR AQUÍ
+                         - El texto visible va dentro de <dd>.
+                         - data-open / data-close (formato 24 h, HH:MM) se usan para calcular
+                           si la tienda está abierta. Para un día cerrado, quita ambos atributos
+                           y escribe "Cerrado".
+                         - Si cambian, actualiza también "openingHoursSpecification" en el <head>. -->
                     <dl class="schedule__list">
-                        <div class="schedule__row" data-day="1"><dt>Lunes</dt><dd>Por confirmar</dd></div>
-                        <div class="schedule__row" data-day="2"><dt>Martes</dt><dd>Por confirmar</dd></div>
-                        <div class="schedule__row" data-day="3"><dt>Miércoles</dt><dd>Por confirmar</dd></div>
-                        <div class="schedule__row" data-day="4"><dt>Jueves</dt><dd>Por confirmar</dd></div>
-                        <div class="schedule__row" data-day="5"><dt>Viernes</dt><dd>Por confirmar</dd></div>
-                        <div class="schedule__row" data-day="6"><dt>Sábado</dt><dd>Por confirmar</dd></div>
-                        <div class="schedule__row" data-day="0"><dt>Domingo</dt><dd>Por confirmar</dd></div>
+                        <div class="schedule__row" data-day="1" data-open="08:30" data-close="14:00"><dt>Lunes</dt><dd>08:30 – 14:00</dd></div>
+                        <div class="schedule__row" data-day="2" data-open="08:30" data-close="14:00"><dt>Martes</dt><dd>08:30 – 14:00</dd></div>
+                        <div class="schedule__row" data-day="3" data-open="08:30" data-close="14:00"><dt>Miércoles</dt><dd>08:30 – 14:00</dd></div>
+                        <div class="schedule__row" data-day="4" data-open="08:30" data-close="14:00"><dt>Jueves</dt><dd>08:30 – 14:00</dd></div>
+                        <div class="schedule__row" data-day="5" data-open="08:30" data-close="14:00"><dt>Viernes</dt><dd>08:30 – 14:00</dd></div>
+                        <div class="schedule__row" data-day="6" data-open="08:30" data-close="13:30"><dt>Sábado</dt><dd>08:30 – 13:30</dd></div>
+                        <div class="schedule__row schedule__row--closed" data-day="0"><dt>Domingo</dt><dd>Cerrado</dd></div>
                     </dl>
                     <!-- FIN HORARIOS -->
 
                     <p class="schedule__note">
-                        ¿Tienes dudas sobre el horario? Llámanos al
+                        ¿Quieres hacer un encargo o tienes alguna duda? Llámanos al
                         <!-- EDITAR TELÉFONO -->
                         <a href="tel:+34675305883">675 305 883</a>.
                     </p>
@@ -511,6 +526,8 @@
                 <p>Escultor Félix Burriel, 9 · Zaragoza</p>
                 <p><a href="tel:+34675305883" class="footer__phone">675 305 883</a></p>
                 <p><a href="https://wa.me/34675305883" target="_blank" rel="noopener">WhatsApp</a></p>
+                <!-- EDITAR HORARIO RESUMIDO -->
+                <p class="footer__hours">Lunes a viernes: 08:30 – 14:00<br>Sábado: 08:30 – 13:30 · Domingo: cerrado</p>
             </div>
 
             <nav class="footer__col" aria-label="Enlaces del pie de página">
