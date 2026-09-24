@@ -4,7 +4,7 @@
    - Header al hacer scroll
    - Enlace activo según sección
    - Animaciones de aparición (IntersectionObserver)
-   - Barra de contacto rápido en móvil
+   - Botón flotante de WhatsApp (aparece al hacer scroll)
    - Día actual en el horario
    - Año automático del footer
    ========================================================================== */
@@ -19,7 +19,7 @@
     var toggle = document.getElementById("navToggle");
     var overlay = document.getElementById("navOverlay");
     var navLinks = document.querySelectorAll(".nav__link");
-    var quickBar = document.querySelector(".quick-bar");
+    var waFloat = document.getElementById("waFloat");
     var mobileQuery = window.matchMedia("(max-width: 960px)");
 
     /* ---------- Menú móvil ---------- */
@@ -95,13 +95,13 @@
         mobileQuery.addListener(onBreakpointChange);
     }
 
-    /* ---------- Header y barra rápida al hacer scroll ---------- */
+    /* ---------- Header y botón de WhatsApp al hacer scroll ---------- */
     var ticking = false;
 
     function onScroll() {
         var y = window.scrollY || window.pageYOffset;
         header.classList.toggle("is-scrolled", y > 40);
-        if (quickBar) quickBar.classList.toggle("is-visible", y > window.innerHeight * 0.6);
+        if (waFloat) waFloat.classList.toggle("is-visible", y > window.innerHeight * 0.5);
         ticking = false;
     }
 
