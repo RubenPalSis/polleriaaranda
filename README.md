@@ -2,7 +2,7 @@
 
 Web corporativa para una pollería y charcutería de Zaragoza. Presenta el negocio, su oferta de productos y las vías de contacto de forma clara, especialmente en móvil.
 
-**[Ver la web publicada](https://rubenpalsis.github.io/WEBcharcuteria/)**
+**[Ver la web publicada](https://rubenpalsis.github.io/polleriaaranda/)**
 
 ## Funcionalidades
 
